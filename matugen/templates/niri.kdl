@@ -1,24 +1,19 @@
-// ==========================================
-// AUTOSTART & ENVIRONMENT
-// ==========================================
-spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=Niri"
+// cameroonets's niri config
+// required packages list below
+// xwayland-sattelite matugen noctalia rofi alacritty
+//spawn-at-startup "flameshot"
+spawn-at-startup "xwayland-satellite"
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri"
 spawn-at-startup "systemctl" "--user" "import-environment" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
 spawn-at-startup "/usr/lib/xdg-desktop-portal" "-r"
 spawn-at-startup "noctalia"
 prefer-no-csd
-// Примечание: autotiling убран — в Niri скроллящаяся лента работает из коробки.
 
-// ==========================================
-// OUTPUTS
-// ==========================================
 output "HDMI-A-1" {
     mode "1920x1080"
     scale 1.0
 }
 
-// ==========================================
-// INPUTS & KEYBOARD
-// ==========================================
 input {
     keyboard {
         xkb {
@@ -27,24 +22,21 @@ input {
         }
     }
     touchpad {
-            tap                   // Клики по касанию (tap-to-click)
-            natural-scroll        // Естественная прокрутка (как на смартфонах/macOS)
-            accel-speed 0.2       // Чувствительность указателя (от -1.0 до 1.0)
-            dwt                   // Блокировать тачпад во время набора текста (Disable While Typing)
-            // middle-emulation   // Эмуляция средней кнопки мыши (одновременный клик двумя пальцами)
+            tap
+            natural-scroll
+            accel-speed 0.2
+            dwt
+            // middle-emulation
         }
     focus-follows-mouse
 }
 
-// ==========================================
-// GAPS, CORNERS & BORDERS
-// ==========================================
 layout {
     gaps 12
     focus-ring {
         width 2
-        active-color "{{colors.primary.default.hex}}"
-        inactive-color "{{colors.outline_variant.default.hex}}"
+        active-color "#fdb0d5"
+        inactive-color "#504348"
         
         // active-gradient from="#8aadf4" to="#f5bde6" angle=45
     }
@@ -56,14 +48,14 @@ layout {
     }
     shadow {
         on
-        color "{{colors.shadow.default.hex}}80"
+        color "#00000080"
     }
     insert-hint {
-        color "{{colors.primary.default.hex}}80"
+        color "#fdb0d580"
     }
     tab-indicator {
-        active-color "{{colors.primary.default.hex}}"
-        inactive-color "{{colors.outline_variant.default.hex}}"
+        active-color "#fdb0d5"
+        inactive-color "#504348"
     }
     border {
         off
@@ -75,16 +67,11 @@ layout {
     }
     default-column-width { proportion 0.5; }
 }
-
-// Скругление углов для окон (corner_radius 12)
 window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
 }
 
-// ==========================================
-// KEYBINDINGS
-// ==========================================
 binds {
     // Системные и основные приложения
     Mod+Shift+Slash { show-hotkey-overlay; }
@@ -94,12 +81,11 @@ binds {
     Mod+G { spawn "steam"; }
     Mod+D { spawn "vesktop"; }
     Mod+N { spawn "obs"; }
-    Mod+I { spawn "swaylock"; }
     Mod+R { spawn "rofi" "-show" "drun"; }
     Mod+C { close-window; }
     Mod+Shift+E { quit; }
     Mod+Tab { toggle-overview; }
-    Mod+M { maximize-column; }
+    Mod+X { maximize-column; }
     Mod+Alt+C { center-column; }
     Mod+BracketLeft  { consume-window-into-column; }
     Mod+BracketRight { expel-window-from-column; }
@@ -110,15 +96,16 @@ binds {
     Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
 
-    // Скриншот в буфер обмена
-    Print { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
+	Print { screenshot-screen; }
+	Mod+Shift+S { screenshot; }
+    //Print { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
+    //Print { spawn "sh" "-c" "wayfreeze & PID=$!; grim -g \"$(slurp)\" - | satty --filename -; kill $PID 2>/dev/null"; }
+	//Print { spawn "flameshot" "gui"; }
 
-    // Управление Dunst
     Mod+Space { spawn "dunstctl" "close"; }
     Mod+Shift+Space { spawn "dunstctl" "close-all"; }
     Mod+Grave { spawn "dunstctl" "history-pop"; }
 
-    // Громкость и медиа
     XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
     XF86AudioLowerVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
     XF86AudioMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
@@ -128,46 +115,35 @@ binds {
     XF86AudioPlay { spawn "playerctl" "play-pause"; }
     XF86AudioPrev { spawn "playerctl" "previous"; }
 
-    // Яркость
     XF86MonBrightnessUp { spawn "brightnessctl" "set" "+5%"; }
     XF86MonBrightnessDown { spawn "brightnessctl" "set" "5%-"; }
 
-    // Навигация по окнам и колонкам
     Mod+Left  { focus-column-left; }
     Mod+Right { focus-column-right; }
     Mod+Up    { focus-window-or-workspace-up; }
     Mod+Down  { focus-window-or-workspace-down; }
 
-    // Перемещение окон
     Mod+Shift+H { move-column-left; }
     Mod+Shift+L { move-column-right; }
     Mod+Shift+J { move-window-down; }
     Mod+Shift+K { move-window-up; }
 
-    // Изменение размеров
     Mod+H { set-column-width "-10%"; }
     Mod+L { set-column-width "+10%"; }
     Mod+K { set-window-height "-10%"; }
     Mod+J { set-window-height "+10%"; }
 
-    // Режимы окна
     Mod+Z { fullscreen-window; }
     Mod+V { toggle-window-floating; }
     Mod+P { switch-preset-column-width; }
-
-    // Переключение на прошлый воркспейс
     Alt+Tab { focus-workspace-previous; }
 
-    // Переключение рабочих столов свайпом пальцами (скроллом) с зажатым Mod
-    // cooldown-ms предотвращает слишком быстрое "проскакивание" нескольких рабочих столов
     Mod+TouchpadScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+TouchpadScrollUp   cooldown-ms=150 { focus-workspace-up; }
-    
-    // Перемещение активного окна на рабочий стол выше/ниже
+
     Mod+Shift+TouchpadScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
     Mod+Shift+TouchpadScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
 
-    // Рабочие столы (1–10)
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }

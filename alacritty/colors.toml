@@ -1,0 +1,25 @@
+# Шаблон цветов Wallust для Alacritty
+
+[colors.primary]
+background = '#0D0000'
+foreground = '#F7E4D2'
+
+[colors.normal]
+black   = '#0F0000'
+red     = '#773E1A'
+green   = '#773D1A'
+yellow  = '#773D1A'
+blue    = '#7B401C'
+magenta = '#97561C'
+cyan    = '#AF6721'
+white   = '#ECD1B6'
+
+[colors.bright]
+black   = '#A5927F'
+red     = '#8B461C'
+green   = '#8B461C'
+yellow  = '#8B461C'
+blue    = '#914B1E'
+magenta = '#C16C21'
+cyan    = '#E98A2C'
+white   = '#ECD1B6'

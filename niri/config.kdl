@@ -71,6 +71,9 @@ window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
 }
+//overview {
+//    backdrop-color "#1f3e6a"
+//}
 
 binds {
     // Системные и основные приложения
@@ -96,7 +99,9 @@ binds {
     Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
 
-    Print { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
+	Print { screenshot-screen; }
+	Mod+Shift+S { screenshot; }
+    //Print { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
     //Print { spawn "sh" "-c" "wayfreeze & PID=$!; grim -g \"$(slurp)\" - | satty --filename -; kill $PID 2>/dev/null"; }
 	//Print { spawn "flameshot" "gui"; }
 
